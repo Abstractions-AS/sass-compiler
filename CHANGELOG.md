@@ -4,6 +4,12 @@ What changes for the people who use the Visual Studio extension and the packages
 
 ## Unreleased (2.0, beta)
 
+## 2.0.8
+
+### Fixed
+
+- **The `DartSass` runtime works on Linux with glibc 2.41 and later**, such as Ubuntu 25.04 and 26.04, Debian 13, the .NET 11 SDK images and the `ubuntu-latest` agents of Azure Pipelines. There, every DartSass file failed with "Failed to create instance of the ChakraCoreJsEngine" and "cannot enable executable stack as shared object requires", in every version of the package. The Linux ChakraCore library asked for an executable stack, which these systems no longer allow, and its stack overflowed once it was allowed. The package now carries the library without that request and gives ChakraCore a larger stack (8 MB). LibSass was not affected. Checked with `dotnet build` of the .NET 10 SDK on Ubuntu 24.04 (glibc 2.39) and of the .NET 11 SDK on Ubuntu 26.04 (glibc 2.43); Windows builds are unchanged.
+
 ## 2.0.7
 
 ### Fixed

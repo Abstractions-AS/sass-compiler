@@ -15,6 +15,7 @@ Originally based on and heavily influenced by the awesome [WebCompiler by Mads K
 
 ### What's new in the latest version
 
+- **The `DartSass` runtime works on Linux with glibc 2.41 and later**, such as Ubuntu 25.04 and 26.04, Debian 13, the .NET 11 SDK images and current `ubuntu-latest` build agents. There, every DartSass file failed with "Failed to create instance of the ChakraCoreJsEngine" and "cannot enable executable stack". LibSass was not affected.
 - **`dotnet build` on Linux no longer crashes after compiling a file with the `DartSass` runtime.** The CSS was written, but the process crashed with a segmentation fault as it exited (exit code 139). LibSass was not affected.
 - **`Abstractions.Sass.CIBuild` is about 47 MB, down from 85 MB.** The part that the MSBuild of Visual Studio loads, on Windows only, no longer carries the Linux and macOS native libraries, and a second copy of the assemblies of the build tasks is gone. What `dotnet build` loads, on every system, has not changed.
 - **`AbstractionsAgentSkills` chooses the folders of the agent skill** (`claude`, `agents` or `all`), and `AbstractionsAgentSkillsRoot` the folder they are in, the names that the Abstractions packages read. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot` work as before; where both are set, the Abstractions name wins.
