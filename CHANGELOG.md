@@ -4,6 +4,12 @@ What changes for the people who use the Visual Studio extension and the packages
 
 ## Unreleased (2.0, beta)
 
+## 2.0.7
+
+### Fixed
+
+- **`dotnet build` on Linux no longer crashes after compiling a file with the `DartSass` runtime.** The CSS was written and the build succeeded, but then the process crashed with a segmentation fault as it exited (exit code 139), which fails a CI build. ChakraCore, which runs DartSass, was never shut down, and crashed when it shut itself down after .NET had already stopped. LibSass was not affected, and neither was the size reduction in 2.0.6: the package before it crashed the same way. Checked with `dotnet build` of the .NET 8, 9 and 10 SDKs in Linux containers (Debian 12 and the .NET 10 image). macOS was not tried, but it uses the same ChakraCore build and may have had the same crash. Update the package; nothing else needs to change.
+
 ## 2.0.6
 
 ### Packages
