@@ -4,6 +4,23 @@ What changes for the people who use the Visual Studio extension and the packages
 
 ## Unreleased (2.0, beta)
 
+## 2.0.6
+
+### Packages
+
+- **`Abstractions.Sass.CIBuild` is about 47 MB, down from 85 MB.** The part that the MSBuild of Visual Studio loads, which only runs on Windows, carried the Linux and macOS libraries of ChakraCore and LibSass too, and the package had a second copy of the .NET assemblies the build tasks use, in a folder that nothing loads. Both are gone; what `dotnet build` loads, on Windows, Linux and macOS, has not changed. The package is smaller to download and restore, and nothing changes in how it compiles. This was checked with `dotnet build` and the MSBuild of Visual Studio 2022 and 2026 on Windows; `dotnet build` on Linux and macOS loads the same files as before.
+
+## 2.0.5
+
+### Added
+
+- **`AbstractionsAgentSkills` chooses the folders of the agent skill**, and `AbstractionsAgentSkillsRoot` the folder they are in, the names that the Abstractions packages read. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot` work as before; where both names are set, the Abstractions name wins.
+- **A guide describes the extension and the package by topic**, in `docs/guide` on [GitHub](https://github.com/Abstractions-AS/sass-compiler/tree/main/docs/guide): getting started, compiling in Visual Studio and on build, the runtimes, `sassconfig.json`, icon fonts, relative urls and the agent skill. The documentation of Add icon font now says what to do when the runtime of the main Sass file changes after a font was added: what it wrote is for the runtime it had then (`@import` or `@use`, and Font Awesome 6 or 7), so remove the font's Sass file, its import, its library in `libman.json` and its folder in `Styles/lib`, and add the font again.
+
+### Packages
+
+- `Abstractions.Sass.CrossPlatformLibSass` and `Abstractions.Sass.CrossPlatformChakraCore` say in their READMEs and descriptions that the Abstractions Sass Compiler uses them, with a link to it on GitHub, and the title of `Abstractions.Sass.CrossPlatformChakraCore` is spelled right (ChakraCore, not ChackraCore).
+
 ## 2.0.4
 
 2.0.3 was published to nuget.org, but not to the Visual Studio Marketplace or GitHub: the publishing tool of the build agent could not sign in, as it could not load an assembly it needs. 2.0.4 is the same release, published to all three, so these are the changes since 2.0.2.

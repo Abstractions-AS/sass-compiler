@@ -17,14 +17,10 @@ Originally based on and heavily influenced by the awesome [WebCompiler by Mads K
 
 ### What's new in the latest version
 
-- **The documentation and the changelog of each release are on [GitHub](https://github.com/Abstractions-AS/sass-compiler)**, with a release for each version. Visual Studio's extension manager links to it, under More info and Release notes.
-- **Icon fonts and Bulma 1.0 show in compressed CSS.** Compressed CSS with a character outside ASCII was written with two byte order marks, so a browser dropped its first rule, such as the `@font-face` of an icon font. Delete such a CSS file, or save `sassconfig.json`, and build, to write it again.
-- **New files are named as `sassconfig.json` names them.** On Windows, a new CSS file, its source map and its folders were named in lower case, which a case-sensitive file system (Linux, Docker) does not find by its name. Rename one that is in lower case once (in git, `git mv -f`).
-- **Initialize with** sets up an ASP.NET Core or Blazor project in one click: an empty Sass file for LibSass or Dart Sass, or Bulma 0.9.4 or 1.0.4, Bootstrap 5.3.9 or Pico CSS 2.1.1, downloaded with LibMan, with a stylesheet that shows how to set the framework's variables. Bulma comes with styles for the validation of ASP.NET Core, and a Blazor project gets the error and loading styles of Blazor.
-- **Add icon font** adds Font Awesome, Material Symbols or Bootstrap Icons, and the build target that copies their fonts to `wwwroot/fonts` (see Icon fonts below).
-- **Cleanup VS template...** moves what the ASP.NET Core templates put in `wwwroot` to the Recycle Bin, for a clean start.
-- **LibSass reports `@use` and `@forward` as an error**, on the line of the rule, where it wrote them to the CSS without an error and the CSS was broken. A build that passed with such a file now fails: set `"runtime": "DartSass"` for it.
-- **The Sass Compiler menu of a project has moved** below Manage NuGet Packages and Manage Client-Side Libraries, where it is easier to find.
+- **`Abstractions.Sass.CIBuild` is about 47 MB, down from 85 MB.** The part that the MSBuild of Visual Studio loads, on Windows only, no longer carries the Linux and macOS native libraries, and a second copy of the assemblies of the build tasks is gone. What `dotnet build` loads, on every system, has not changed.
+- **`AbstractionsAgentSkills` chooses the folders of the agent skill** (`claude`, `agents` or `all`), and `AbstractionsAgentSkillsRoot` the folder they are in, the names that the Abstractions packages read. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot` work as before; where both are set, the Abstractions name wins.
+- **A guide describes the extension and the package by topic**, on [GitHub](https://github.com/Abstractions-AS/sass-compiler/tree/main/docs/guide): getting started, compiling in Visual Studio and on build, the runtimes, `sassconfig.json`, icon fonts, relative urls and the agent skill.
+- The changes of every release are in the [changelog](https://github.com/Abstractions-AS/sass-compiler/blob/main/CHANGELOG.md).
 
 ### Choosing the runtime
 The compiler can use [DartSassHost](https://github.com/Taritsyn/DartSassHost) in addition to [LibSassHost](https://github.com/Taritsyn/LibSassHost), which is the default.
@@ -127,7 +123,7 @@ Right-click the project or `sassconfig.json` and choose **Sass Compiler** › **
 
 ![Add icon font, and its fonts](docs/marketplace/screenshots/add-icon-font-menu.png)
 
-The fonts are copied when the project builds. Commit `Styles/lib`: the `WebFonts` items find the fonts when the project is loaded, so a build server needs them in the checkout. The paths are absolute (`/fonts`): change them in the font's Sass file if the site runs under a path, such as `https://server/app/`. Font Awesome is chosen for the runtime when it is added: a project that moves from DartSass to LibSass later needs Font Awesome 6.
+The fonts are copied when the project builds. Commit `Styles/lib`: the `WebFonts` items find the fonts when the project is loaded, so a build server needs them in the checkout. The paths are absolute (`/fonts`): change them in the font's Sass file if the site runs under a path, such as `https://server/app/`. What Add icon font writes is for the runtime that the main Sass file has when the font is added (`@import` or `@use`, and Font Awesome 6 or 7), and changing the runtime later does not change it: to add a font again for the new runtime, change the runtime first, remove the font's Sass file, its import in the main Sass file, its library in `libman.json` and its folder in `Styles/lib`, and choose Add icon font again.
 
 ### Compile on save
 
