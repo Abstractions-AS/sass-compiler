@@ -15,6 +15,8 @@ Originally based on and heavily influenced by the awesome [WebCompiler by Mads K
 
 ### What's new in the latest version
 
+- **2.0.11 has the same code as 2.0.9.** It publishes the two bundle packages, whose 2.0.9 and 2.0.10 did not reach nuget.org.
+- **`dotnet build` on Linux and macOS writes source maps.** A compilation with `sourceMap` on failed with "Specified argument was out of the range of valid values. (Parameter 'baseUri')", with both runtimes. Windows was not affected.
 - **The `DartSass` runtime works on Linux with glibc 2.41 and later**, such as Ubuntu 25.04 and 26.04, Debian 13, the .NET 11 SDK images and current `ubuntu-latest` build agents. There, every DartSass file failed with "Failed to create instance of the ChakraCoreJsEngine" and "cannot enable executable stack". LibSass was not affected.
 - **`dotnet build` on Linux no longer crashes after compiling a file with the `DartSass` runtime.** The CSS was written, but the process crashed with a segmentation fault as it exited (exit code 139). LibSass was not affected.
 - **`Abstractions.Sass.CIBuild` is about 47 MB, down from 85 MB.** The part that the MSBuild of Visual Studio loads, on Windows only, no longer carries the Linux and macOS native libraries, and a second copy of the assemblies of the build tasks is gone. What `dotnet build` loads, on every system, has not changed.

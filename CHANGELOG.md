@@ -4,6 +4,24 @@ What changes for the people who use the Visual Studio extension and the packages
 
 ## Unreleased (2.0, beta)
 
+## 2.0.11
+
+### Packages
+
+- **All three packages are on nuget.org at 2.0.11, with the same code as 2.0.9.** `Abstractions.Sass.CrossPlatformLibSass` and `Abstractions.Sass.CrossPlatformChakraCore` 2.0.9 did not reach nuget.org (the upload of the ChakraCore bundle timed out), and none of the packages of 2.0.10 did, so the bundles go from 2.0.8 to 2.0.11. `Abstractions.Sass.CIBuild` 2.0.9 is on nuget.org and works the same: update when it suits you.
+
+## 2.0.10
+
+### Packages
+
+- **The same code as 2.0.9, published as the extension on the Marketplace only.** Its packages did not reach nuget.org: see 2.0.11.
+
+## 2.0.9
+
+### Fixed
+
+- **`dotnet build` on Linux and macOS writes source maps.** A compilation with `sourceMap` on failed with "Specified argument was out of the range of valid values. (Parameter 'baseUri')" once its source map was written, with both runtimes, so the build failed. The compiler made the path of the source map relative to `sassconfig.json` with a method that only worked with Windows paths. Windows was not affected. Checked with `dotnet build` on Linux (Ubuntu 24.04 and 26.04); macOS was not tried, but uses the same code.
+
 ## 2.0.8
 
 ### Fixed
