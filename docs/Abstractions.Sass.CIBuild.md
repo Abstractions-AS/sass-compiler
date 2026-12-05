@@ -15,7 +15,10 @@ Originally based on and heavily influenced by the awesome [WebCompiler by Mads K
 
 ### What's new in the latest version
 
-- **2.0.11 has the same code as 2.0.9.** It publishes the two bundle packages, whose 2.0.9 and 2.0.10 did not reach nuget.org.
+- **A project builds with its own version of `Abstractions.Sass.CIBuild` in Visual Studio, also after a project with another version.** Every version of the compiler had the same assembly version, so a build process of Visual Studio that had loaded one gave it to every project after it: after a project on 1.1.74 or older, a newer one failed with error MSB4062 ("The "Abstractions.Sass.Compiler.AgentSkillsTask" task could not be loaded"). Each version now has one of its own. With 2.0.11 or older, close Visual Studio and build again.
+- **The agent skill goes only where `AbstractionsAgentSkills` says**, also in a project with other Abstractions packages that have skills: it was also copied into a `.claude` folder that was there.
+- **`Abstractions.Sass.CIBuild` depends on `Abstractions.AgentSkills.Targets`**, the copy step of the agent skills of the Abstractions packages, a build file that a project gets privately. Where you set `AbstractionsAgentSkills`, add `.claude/skills/.abstractions-agent-skills/` to `.gitignore`.
+- **The packages and the extension carry their license and third-party notices**, and the packages link to their documentation on docs.abstractions.no and to their repository on GitHub.
 - **`dotnet build` on Linux and macOS writes source maps.** A compilation with `sourceMap` on failed with "Specified argument was out of the range of valid values. (Parameter 'baseUri')", with both runtimes. Windows was not affected.
 - **The `DartSass` runtime works on Linux with glibc 2.41 and later**, such as Ubuntu 25.04 and 26.04, Debian 13, the .NET 11 SDK images and current `ubuntu-latest` build agents. There, every DartSass file failed with "Failed to create instance of the ChakraCoreJsEngine" and "cannot enable executable stack". LibSass was not affected.
 - **`dotnet build` on Linux no longer crashes after compiling a file with the `DartSass` runtime.** The CSS was written, but the process crashed with a segmentation fault as it exited (exit code 139). LibSass was not affected.
@@ -158,7 +161,7 @@ To turn it off:
 </PropertyGroup>
 ```
 
-To choose the folders yourself, set `AbstractionsAgentSkills` to `claude` (`.claude/skills`), `agents` (`.agents/skills`) or `all`, in the folder of the project or the folder that `AbstractionsAgentSkillsRoot` names. The other Abstractions packages, and the Herreruud.Framework packages, read the same properties, so one setting copies the skills of all of them. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot`, their first names, work too.
+To choose the folders yourself, set `AbstractionsAgentSkills` to `claude` (`.claude/skills`), `agents` (`.agents/skills`) or `all`, in the folder of the project or the folder that `AbstractionsAgentSkillsRoot` names. The other Abstractions packages, and the Herreruud.Framework packages, read the same properties, so one setting copies the skills of all of them. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot`, their first names, work too. The skills are then copied by `Abstractions.AgentSkills.Targets`, which comes with the package: it keeps a list of what it wrote in `.abstractions-agent-skills` in the skills folder, which you leave out of git (`.claude/skills/.abstractions-agent-skills/` in `.gitignore`), deletes a skill that an update of a package removes, and copies nothing on a build server unless `AbstractionsAgentSkillsOnBuildServer` is `true`.
 
 ### Compile all
 

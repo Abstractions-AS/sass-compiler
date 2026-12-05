@@ -53,6 +53,17 @@ of the repository, as above, so that an agent finds the skills wherever it is st
 packages, read the same properties, so one setting copies the skills of all of them. `HerreruudAgentSkills` and `HerreruudAgentSkillsRoot`, their first
 names, work too.
 
+The skills are then copied by `Abstractions.AgentSkills.Targets`, which comes with the package. It keeps a list of what it wrote in
+`.abstractions-agent-skills` in the skills folder, which you leave out of git:
+
+```gitignore
+.claude/skills/.abstractions-agent-skills/
+.agents/skills/.abstractions-agent-skills/
+```
+
+It deletes a skill that an update of a package removes, never one that you put there yourself, and it copies nothing on a build server unless
+`AbstractionsAgentSkillsOnBuildServer` is `true`.
+
 <!-- navigation -->
 ---
 
